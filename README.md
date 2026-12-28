@@ -2,37 +2,35 @@
 
 Companion archive for the Research Article *Does Whole-Station Calibration Reduce Vertebral Marrow ADC Error with Deep Learning Reconstruction of Whole-Body Diffusion-Weighted MRI in Multiple Myeloma?* (Journal of Magnetic Resonance Imaging).
 
+## Version
+
+This archive was regenerated for the final extraction of the study: 101 examinations, 603 paired station records (all matched sections of the two reconstructions retained, 19–53 sections per station, 39 in the median station) and 200 candidate vertebral regions in 100 examinations. An earlier version of this archive was computed from a truncated extraction (597 station records, at most 40 sections per station) and is superseded.
+
 ## Scope and boundaries
 
 - This archive contains statistical analysis scripts and de-identified aggregate JSON results only.
 - It contains **no** DICOM images, patient-level records, linkage keys, reader rating forms, or identifying patient information.
 - It does **not** include the proprietary reconstruction software (AIR Recon DL) or scanner-acquired images, which are not owned by the authors. All statements and analyses concern the study's statistical code.
-- Full re-execution from source data requires the authorized local de-identified research outputs and, for `common_mask.py`, source DICOM within the study environment. These protected inputs are intentionally not distributed. The aggregate JSON files under `results/` permit independent verification of the numerical results reported in the manuscript.
+- Full re-execution from source data requires the authorized local de-identified research outputs; these protected inputs are intentionally not distributed. The aggregate JSON files under `results/` permit independent verification of the numerical results reported in the manuscript.
 
 ## Contents
 
 ```
-code/06_PatientCV_R283.py          Patient-grouped five-fold calibration, cross-validation and bootstrap (Python 3.13, standard library)
-code/08_MaskAudit_R284.py          Post hoc voxel-coverage / common-mask audit
+code/06_PatientCV_R305.py          Patient-grouped five-fold calibration, cross-validation and bootstrap (Python 3.13, standard library)
+code/08_MaskAudit_R305.py          Post hoc voxel-coverage / common-mask audit (Table S5 and the full-coverage sensitivity analysis)
 code/11_Reader2_Agreement_R284.py  Reader-2 rating agreement and exact McNemar calculations
-code/13_DualReader_R285.py         Dual-reader held-out evaluation and sensitivity analyses
-code/common_mask.py                Common-valid-voxel feature extraction from source DICOM (pydicom 3, NumPy, Pillow)
-code/intersection_validation.py    Post hoc common-mask held-out validation
-results/07_Validation_Audit_R283.json
-results/09_MaskAudit_R284.json
-results/14_DualReader_Results_R285.json
-results/native_audit.json
-results/R287_crosscheck.json
-results/R287_fold_and_station_audit.json
-results/R287_coordinate_audit.json
-results/R287_intersection_aggregates.json
+code/13_DualReader_R305.py         Dual-reader held-out evaluation and sensitivity analyses
+results/07_Validation_Audit_R305.json   Cohort audit, full-cohort equations, threshold counts and out-of-fold errors (Tables 4 and S7; Figure 4)
+results/09_MaskAudit_R305.json          Station-level threshold discordance and full-coverage regional analysis (Table S5)
+results/14_DualReader_Results_R305.json Reader agreement and dual-reader held-out analyses (Table S12)
+results/15_Validation_R305.json         Out-of-fold errors for all reported cohorts with separate and common regional masks (Table 4; Table S13)
 MANIFEST.sha256                    SHA256 checksums of all files in this archive
 ```
 
 ## Environment
 
-- `06_PatientCV_R283.py`, `08_MaskAudit_R284.py`, `11_Reader2_Agreement_R284.py`, `13_DualReader_R285.py` and `intersection_validation.py`: Python 3.13, standard library only.
-- `common_mask.py`: Python with `pydicom` 3, `numpy` and `Pillow`; run only inside the authorized study environment, and never distribute its study-internal cache.
+- `06_PatientCV_R305.py`, `08_MaskAudit_R305.py`, `11_Reader2_Agreement_R284.py` and `13_DualReader_R305.py`: Python 3.13, standard library only. They read de-identified aggregate JSON inputs and require no DICOM access.
+- `15_Validation_R305.json` is the aggregate output of the validation re-run on the same final extraction; its script is not included because it reads the protected reader-return files.
 
 ## Note on script headers
 

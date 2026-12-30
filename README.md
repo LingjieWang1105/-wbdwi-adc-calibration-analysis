@@ -2,7 +2,7 @@
 
 Companion archive for the Research Article *Scale- and Mask-Dependent Performance of Whole-Station ADC Calibration in Vertebral Marrow after Deep-Learning Reconstruction of Whole-Body Diffusion-Weighted MRI in Multiple Myeloma* (Magnetic Resonance Imaging).
 
-> **Note on the manuscript version.** The files released here are those referenced by the submitted manuscript version (R318), which reports the regional primary endpoint and Supplementary Tables S1–S15. Two files in this archive (`17_StationHoldout_R312.py` and `17_StationHoldout_R312.json`) belong to an earlier internal draft version (R312) and are **not** reported in the submitted manuscript; they are retained for transparency about the analysis history. See "Version 312" below.
+> **Note on the manuscript version.** The files released here are those referenced by the submitted manuscript version (R318), which reports the regional primary endpoint and Supplementary Tables S1–S15. Two files in this archive (`17_StationHoldout_R312.py` and `17_StationHoldout_R312.json`) belong to an earlier internal draft version (R312) and are **not** reported in the submitted manuscript; they are retained for transparency about the analysis history. The text "Supplementary Table S16" that appears inside those two files (the script docstring and the JSON `design` field) refers to the R312 draft's own supplementary material and does not correspond to any table in the submitted version. See "Version 312" below.
 
 ## Version
 
